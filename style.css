@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(
+        ellipse at center,
+        #17105c,
+        #07051c 60%,
+        #000 100%
+    );
+    color: white;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+h1 {
+    padding-top: 20px;
+    color: #b9a5ff;
+    text-shadow: 0 0 15px cyan;
+}
+
+p {
+    margin: 10px;
+}
+
+.space {
+    width: 90%;
+    height: 430px;
+    margin: 20px auto;
+    position: relative;
+    overflow: hidden;
+    perspective: 800px;
+    border: 2px solid #7655ff;
+    border-radius: 20px;
+
+    background:
+        radial-gradient(white 1px, transparent 2px),
+        radial-gradient(#aaaaff 1px, transparent 2px),
+        linear-gradient(#08052b, #180b46, #020014);
+
+    background-size: 70px 70px, 110px 110px, cover;
+    background-position: 0 0, 30px 40px, center;
+}
+
+.toy {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    font-size: 75px;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.8s ease;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 0 15px cyan);
+}
+
+.planet {
+    position: absolute;
+    top: 40px;
+    right: 50px;
+    font-size: 75px;
+    animation: spin 12s linear infinite;
+}
+
+.moon {
+    position: absolute;
+    bottom: 50px;
+    left: 60px;
+    font-size: 60px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.stars {
+    position: absolute;
+    top: 250px;
+    left: 15%;
+    font-size: 25px;
+    animation: float 3s ease-in-out infinite;
+}
+
+button {
+    padding: 12px 17px;
+    margin: 7px;
+    border: 1px solid cyan;
+    border-radius: 12px;
+    background: #28136d;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #7545e8;
+    box-shadow: 0 0 15px cyan;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes float {
+    50% {
+        transform: translateY(-25px);
+    }
+}
